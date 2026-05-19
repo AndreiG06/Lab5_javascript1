@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Инвентарь героя</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Инвентарь героя</h1>
+
+      <!-- Форма добавления предмета -->
+      <form id="item-form" class="item-form" novalidate>
+        <h2>Добавить предмет</h2>
+
+        <div class="form-row">
+          <label for="name">Название</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Например: Меч викинга"
+            required
+          />
+          <span class="error" data-error-for="name"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="category">Категория</label>
+          <select id="category" name="category" required>
+            <option value="">— Выберите категорию —</option>
+            <option value="armor">Броня</option>
+            <option value="weapon">Оружие</option>
+            <option value="potion">Зелье</option>
+          </select>
+          <span class="error" data-error-for="category"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="rarity">Редкость</label>
+          <select id="rarity" name="rarity" required>
+            <option value="">— Выберите редкость —</option>
+            <option value="common">Обычный</option>
+            <option value="uncommon">Необычный</option>
+            <option value="rare">Редкий</option>
+            <option value="legendary">Легендарный</option>
+          </select>
+          <span class="error" data-error-for="rarity"></span>
+        </div>
+
+        <div class="form-row form-row--damage" id="damage-row" hidden>
+          <label for="damage">Урон</label>
+          <input
+            type="number"
+            id="damage"
+            name="damage"
+            min="1"
+            step="1"
+            placeholder="Например: 25"
+          />
+          <span class="error" data-error-for="damage"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="description">Описание</label>
+          <textarea
+            id="description"
+            name="description"
+            rows="2"
+            placeholder="Краткое описание предмета"
+            required
+          ></textarea>
+          <span class="error" data-error-for="description"></span>
+        </div>
+
+        <button type="submit" class="btn btn--primary">Добавить</button>
+      </form>
+
+      <!-- Сводка по инвентарю -->
+      <div class="summary">
+        Всего предметов: <span id="total-count">0</span>
+      </div>
+
+      <!-- Таблица инвентаря -->
+      <table id="inventory-table" class="inventory-table">
+        <thead>
+          <tr>
+            <th>Название</th>
+            <th>Категория</th>
+            <th>Редкость</th>
+            <th>Урон</th>
+            <th>Действие</th>
+          </tr>
+        </thead>
+        <tbody id="inventory-body">
+          <!-- Сюда динамически добавляются строки -->
+        </tbody>
+      </table>
+
+      <!-- Блок описания при наведении -->
+      <div id="item-details" class="item-details">
+        Наведите курсор на строку таблицы, чтобы увидеть подробное описание.
+      </div>
+    </div>
+
+    <script type="module" src="src/index.js"></script>
+  </body>
+</html>

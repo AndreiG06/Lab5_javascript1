@@ -1,0 +1,228 @@
+/* ------------------------------------------------------------------
+   Базовая сетка и типографика
+   ------------------------------------------------------------------ */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #1e1f24;
+  color: #e6e6e6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 24px;
+  letter-spacing: 1px;
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 18px;
+  color: #f1f1f1;
+}
+
+/* ------------------------------------------------------------------
+   Форма
+   ------------------------------------------------------------------ */
+.item-form {
+  background: #2a2c33;
+  border: 1px solid #3a3d46;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 20px;
+}
+
+.item-form h2 {
+  grid-column: 1 / -1;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-row label {
+  font-size: 13px;
+  color: #b6b8bf;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+  background: #1e1f24;
+  border: 1px solid #3a3d46;
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: #e6e6e6;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+  border-color: #6c8bff;
+}
+
+.form-row.invalid input,
+.form-row.invalid select,
+.form-row.invalid textarea {
+  border-color: #e05a5a;
+}
+
+.error {
+  min-height: 14px;
+  font-size: 12px;
+  color: #ff7676;
+}
+
+.btn {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+.btn--primary {
+  background: #6c8bff;
+  color: #fff;
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.btn--primary:hover {
+  background: #5878f0;
+}
+
+.btn--danger {
+  background: #d74646;
+  color: #fff;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.btn--danger:hover {
+  background: #b93838;
+}
+
+/* ------------------------------------------------------------------
+   Сводка
+   ------------------------------------------------------------------ */
+.summary {
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #b6b8bf;
+}
+
+.summary #total-count {
+  font-weight: 700;
+  color: #f1f1f1;
+}
+
+/* ------------------------------------------------------------------
+   Таблица
+   ------------------------------------------------------------------ */
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #2a2c33;
+  border: 1px solid #3a3d46;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.inventory-table th,
+.inventory-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #3a3d46;
+  font-size: 14px;
+}
+
+.inventory-table th {
+  background: #34373f;
+  font-weight: 600;
+  color: #f1f1f1;
+}
+
+.inventory-table tbody tr {
+  transition: background-color 0.15s ease, opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.inventory-table tbody tr:hover {
+  background: #383b44;
+}
+
+/* Окраска по редкости */
+.inventory-table tr.rarity-common td {
+  color: #cfd2d8;
+  background: #3a3d46;
+}
+
+.inventory-table tr.rarity-uncommon td {
+  color: #b3eab3;
+}
+
+.inventory-table tr.rarity-rare td {
+  color: #9ec1ff;
+}
+
+.inventory-table tr.rarity-legendary td {
+  background: linear-gradient(90deg, #5a4a1a, #b89030, #5a4a1a);
+  color: #fff8d8;
+  font-weight: 600;
+}
+
+/* Анимация удаления */
+.inventory-table tr.removing {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+/* ------------------------------------------------------------------
+   Описание предмета
+   ------------------------------------------------------------------ */
+.item-details {
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: #2a2c33;
+  border: 1px dashed #3a3d46;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #cfd2d8;
+  min-height: 48px;
+}
+
+.item-details strong {
+  color: #f1f1f1;
+}
+
+/* ------------------------------------------------------------------
+   Адаптивность
+   ------------------------------------------------------------------ */
+@media (max-width: 640px) {
+  .item-form {
+    grid-template-columns: 1fr;
+  }
+}
